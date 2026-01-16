@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Login Page</title>
+</head>
+<body> 
+
+    <div class="big-container">
+        <h2>Welcome to Creative Hub</h2>
+        <p>Please Login to continue</p>
+        <form>
+        <div class="container">
+            <label>Email:</label>
+            <input id="email" type="email" placeholder="enter your email">
+            
+            <div class="container">
+                <label>Password:</label>
+                <input type="password" id="password" placeholder="enter your Password">
+            </div>
+        </div> 
+        <button type="submit">Submit</button>
+        
+        <div class="links">
+            <a href="#">Forgot Password?</a>
+            <a href="#">Create Account</a>
+        </div>
+        </form>
+    </div>
+
+    <div class="big-container" id="confirmationCard">
+        <p><b style="color: rgb(121, 6, 162);">Congratulations!</b> This user has successfully been login</p>
+        <p id="emailOutput"></p>
+        <p id="passwordOutput"></p>
+
+    </div>
+
+    <div class="big-container" id="errorCard" style="background:red !important;color:white !important;">
+        <p><b style="color: rgb(121, 6, 162);">Error!</b> Unfortunately we couldn't find an account for this user.</p>
+        <p id="emailOutput"></p>
+        <p id="passwordOutput"></p>
+
+    </div>
+
+    <script>
+        const confirmationCard = document.querySelector("#confirmationCard");
+        const errorCard = document.querySelector("#errorCard");
+        const emailOutput = document.querySelector("#emailOutput");
+        const formElement = document.querySelector("form"); 
+        confirmationCard.style.display="none";
+        errorCard.style.display="none";
+
+        const changeColor = document.querySelector(".big-container h2")
+        changeColor.style.color="green";
+
+        const label = document.querySelector(".container label");
+        label.style.color="crimson"
+
+        const users = [
+            {
+                email: "test1@gmail.com",
+                password: "12345"
+            },
+            {
+                email: "test2@gmail.com",
+                password: "12345",
+            },
+            {
+                email: "test3@gmail.com",
+                password: "12345",
+            },
+        ]
+
+        // const user = {
+        //     email: "test@gmail.com", cv
+        //     password: "12345"
+        // }
+
+        function uponSubmit(e){
+            e.preventDefault();
+            confirmationCard.style.display="none";
+            errorCard.style.display="none";
+            const userEmail = document.querySelector("#email");
+            const userPassword = document.querySelector("#password");
+            
+            const totalUsers = users.length(); 
+            users.forEach(user => {
+                console.log(user);
+                if(user.email == userEmail.value){
+                    alert("Email Found")
+                    return;
+                }
+            })
+            
+            
+            
+            // if(userEmail.value == user.email && userPassword.value == user.password){
+            //     emailOutput.innerHTML = userEmail.value;
+            //     confirmationCard.style.display="block";
+            // }else{
+            //     errorCard.style.display="block";
+            // }
+            
+        }
+
+        // let myName = 'Samuel';
+        
+        // if(myName == 'Samuel'){
+        //     console.log('Samuel')
+        // }else if(myName == 'Ali'){
+        //     console.log('Ali')
+        // }else{
+        //     console.log('Name not found');
+        // }
+
+        // switch(myName){
+        //     case 'Samuel':
+        //         console.log('Samuel');
+        //         break;
+        //     case 'Ali':
+        //         console.log('Ali');
+        //         break;
+        //     default:
+        //         console.log("Name not found");
+        //         break;
+        // }
+
+        // myName = 'Jide';
+        // let myOtherName = (myName == 'Samuel') ? 'Douglas' : 'David';
+        // console.log(myOtherName)
+
+        // if(myName == 'Samuel'){
+        //     myOtherName = 'Douglas'
+        //     console.log(myOtherName)
+        // }else{
+        //     myOtherName = 'David'
+        //     console.log(myOtherName)
+        // }
+
+
+        formElement.addEventListener("submit", uponSubmit);
+    </script>
+</body>
+</html>
